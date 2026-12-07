@@ -306,7 +306,7 @@ export default function SystemHub() {
             <li>Usuarios, roles, notificaciones y reportes siempre al día</li>
           </ul>
           <a className="btn b1" href="#planes">
-            Probar 14 días gratis
+            Ver planes
           </a>
         </div>
 

@@ -146,7 +146,11 @@ export default function WhyChoose() {
                         <h3>{s.title}</h3>
                         <p>{s.text}</p>
                         <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-                        <a className="wc-more" href="#planes"><span><ArrowRight size={20} /></span>Probar 14 días gratis</a>
+                        {i === STEPS.length - 1 && (
+                            <a className="wc-more" href="#planes">
+                                <span><ArrowRight size={20} /></span>Probar 14 días gratis
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Sun, Moon, Menu, X } from 'lucide-react'
+
 import NetworkBackground from '../NetworkBackground/NetworkBackground'
 import WhyChoose from '../WhyChoose/WhyChoose'
 import Testimonials from '../Testimonials/Testimonials'
 import SystemHub from '../SystemHub/SystemHub'
+import { Sun, Moon, Menu, X, Stethoscope, Building2, Star, Check, MessageCircle } from 'lucide-react'
 import './LandingPage.css'
 
 const CONTACT = 'contacto@dentalnode.app' // ← cambiar por el correo real
@@ -39,15 +40,65 @@ const CYCLE = [
   ['Pagos', 'Pagos e impuestos', ['Métodos de pago aceptados', 'Impuestos configurables', 'Control de cobros al instante']],
   ['Inventario', 'Inventario y reportes', ['Categorías de insumos', 'Alertas de reposición', 'Reportes de tu clínica']],
 ]
-const PLAN = [
-  'Pacientes, médicos y usuarios con roles',
-  'Agenda por consultorios y horarios',
-  'Notificaciones, alertas y recordatorios',
-  'Tratamientos por categorías',
-  'Presupuestos y contratos',
-  'Pagos, métodos de pago e impuestos',
-  'Inventario por categorías de insumos',
-  'Reportes y datos de la clínica',
+const PLANS = [
+  {
+    name: 'Consultorio',
+    Icon: Stethoscope,
+    desc: 'Diseñado para odontólogos independientes y consultorios con 1 sillón.',
+    cta: 'Comenzar prueba gratis (14 días)',
+    href: 'https://app.dentalnode.com',
+    features: [
+      ['Hasta 2 odontólogos / usuarios'],
+      ['Agenda sincronizada con Google Calendar'],
+      ['Recordatorios de citas por correo Gmail'],
+      ['Expediente clínico y fichas de pacientes'],
+      ['Presupuestos y contratos imprimibles'],
+      ['Gestión de cobros, saldos y recibos'],
+      ['Catálogo de tratamientos y tarifas'],
+      ['Inventario básico de materiales'],
+      ['Soporte técnico vía WhatsApp y correo'],
+      ['Kárdex clínico de egresos por doctor', false, true],
+      ['Alertas de stock mínimo', false, true],
+      ['Odontólogos ilimitados', false, true],
+    ],
+  },
+  {
+    name: 'Clínica Especializada',
+    Icon: Building2,
+    featured: true,
+    badge: 'Más elegido',
+    desc: 'Para clínicas dentales que buscan máxima eficiencia, orden y control total.',
+    cta: 'Comenzar prueba gratis (14 días)',
+    href: 'https://app.dentalnode.com',
+    features: [
+      ['Odontólogos y personal ILIMITADOS', true],
+      ['Todo lo del plan Consultorio'],
+      ['Kárdex clínico de egresos por odontólogo', true],
+      ['Alertas automáticas de stock mínimo', true],
+      ['Roles avanzados (Director, Doctor, Recepción)'],
+      ['Reportes de productividad e ingresos por doctor'],
+      ['Multi-sucursal y multi-sillón'],
+      ['Recordatorios automáticos por correo Gmail'],
+      ['Soporte robusto prioritario', true],
+    ],
+  },
+  {
+    name: 'Cadenas & Redes',
+    Icon: Star,
+    desc: 'Solución a medida para redes de clínicas, franquicias y centros médicos.',
+    cta: 'Hablar con un asesor',
+    href: '#contacto',
+    contact: true,
+    features: [
+      ['Todo lo del plan Clínica Especializada'],
+      ['Base de datos y servidor dedicado'],
+      ['Migración asistida desde otros sistemas o Excel'],
+      ['Capacitación para doctores y personal clínico'],
+      ['Integraciones personalizadas y API'],
+      ['Gerente de cuenta exclusivo'],
+      ['Acuerdo de disponibilidad (SLA 99.9%)'],
+    ],
+  },
 ]
 const FAQS = [
   ['¿Tengo que instalar algo?', 'No. DentalNode es 100% online: entras desde el navegador, sin descargas ni instalaciones.'],
@@ -155,6 +206,7 @@ function Cycle() {
   }), [])
   return (
     <div className="cw" id="funciones" ref={ref}><div className="cs">
+      <NetworkBackground linkDist={140} />
       <div className="cth c">
         <h2>Lo que tu clínica necesita, en un solo sistema</h2>
         <p>Pensado para odontólogos, desde la primera cita hasta el último material.</p>
@@ -191,18 +243,70 @@ const Trust = () => (
   </div></section>
 )
 
-const Pricing = () => (
-  <section className="s" id="planes"><div className="w">
-    <div className="c"><h2>¿Cuánto cuesta?</h2><p>Un plan simple para tu clínica. Pruébalo 14 días sin pagar.</p></div>
-    <div className="pl">
-      <div>
-        <div><h3>Plan DentalNode</h3><strong>{PRICE}<small> /mes</small></strong><p>14 días de prueba gratis</p><a className="btn b1" href="https://app.dentalnode.com">Comenzar prueba gratis</a></div>
-        <div><ul>{PLAN.map((x) => <li key={x}>{x}</li>)}</ul></div>
+function Pricing() {
+  const [selected, setSelected] = useState(null)
+
+  return (
+    <section className="s" id="planes" onClick={() => setSelected(null)}>
+      <div className="w">
+        <div className="c">
+          <h2>Planes para cada consultorio o clínica</h2>
+          <p>Elige la modalidad ideal según el tamaño y las necesidades de tu equipo odontológico.</p>
+        </div>
+
+        <div className={'plans' + (selected !== null ? ' has-sel' : '')}>
+          {PLANS.map(({ name, Icon, featured, badge, desc, cta, href, contact, features }, idx) => {
+            const isSel = selected === idx
+            return (
+              <article
+                key={name}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setSelected(isSel ? null : idx)
+                }}
+                className={
+                  'plan-card' +
+                  (featured ? ' feat' : '') +
+                  (isSel ? ' sel' : '')
+                }
+              >
+                {badge && <span className="plan-badge">{badge}</span>}
+
+                <div className="plan-head">
+                  <div className="plan-ico" aria-hidden="true">
+                    <Icon size={22} strokeWidth={1.8} />
+                  </div>
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </div>
+
+                <ul className="plan-list">
+                  {features.map(([text, bold, excluded]) => (
+                    <li key={text} className={excluded ? 'no' : ''}>
+                      {excluded
+                        ? <X size={15} strokeWidth={2} aria-hidden="true" />
+                        : <Check size={15} strokeWidth={2.4} aria-hidden="true" />}
+                      <span>{bold ? <b>{text}</b> : text}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  className="btn b2"
+                  href={href}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {contact && <MessageCircle size={16} aria-hidden="true" />}
+                  {cta}
+                </a>
+              </article>
+            )
+          })}
+        </div>
       </div>
-      <div className="f"><div><b>¿Varios doctores o sedes?</b><p>Cuéntanos tu caso y armamos un plan a tu medida.</p></div><a className="btn b2" href="#contacto">Escribirnos</a></div>
-    </div>
-  </div></section>
-)
+    </section>
+  )
+}
 
 function Contact() {
   const [f, setF] = useState({ n: '', k: '', e: '', m: '' })
@@ -235,16 +339,42 @@ const Faq = () => (
 
 const Footer = () => (
   <footer>
-    <div className="t"><div className="w">
-      <div className="r"><Logo style={{ width: 96, height: 84 }} /><a className="btn b1" href="#planes">Probar 14 días gratis</a></div>
-      <div className="fl">
-        <h3>Una clínica dental completamente digital</h3>
-        <ul><h4>Producto</h4><li><a href="#como">Cómo funciona</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#planes">Planes</a></li></ul>
-        <ul><h4>Ayuda</h4><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="https://app.dentalnode.com">Iniciar sesión</a></li></ul>
-        <ul><h4>Legal</h4><li><a href="#">Privacidad</a></li><li><a href="#">Términos de servicio</a></li></ul>
+    <div className="t">
+      <div className="w fl">
+        <div className="fb">
+          <Logo style={{ width: 84, height: 72 }} />
+          <p>Una clínica dental completamente digital.</p>
+
+        </div>
+
+        <div className="fcols">
+          <ul>
+            <h4>Producto</h4>
+            <li><a href="#como">Cómo funciona</a></li>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#planes">Planes</a></li>
+          </ul>
+          <ul>
+            <h4>Ayuda</h4>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="https://app.dentalnode.com">Iniciar sesión</a></li>
+          </ul>
+          <ul>
+            <h4>Legal</h4>
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos de servicio</a></li>
+          </ul>
+        </div>
       </div>
-    </div></div>
-    <div className="bt"><Logo /><div className="w"><span>© 2026 DentalNode</span><span>Español</span></div></div>
+    </div>
+
+    <div className="bt">
+      <div className="w">
+        <span>© 2026 DentalNode</span>
+        <span>Español</span>
+      </div>
+    </div>
   </footer>
 )
 
@@ -253,8 +383,14 @@ export default function LandingPage() {
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
+    const root = document.documentElement
+
+    root.classList.add('theme-fade')
     setTheme(next)
     try { localStorage.setItem('dn-theme', next) } catch { /* sin almacenamiento */ }
+
+    clearTimeout(root._tf)
+    root._tf = setTimeout(() => root.classList.remove('theme-fade'), 680)
   }
   return (
     <>
