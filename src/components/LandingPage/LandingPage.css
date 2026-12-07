@@ -255,16 +255,15 @@ nav .b2 {
 }
 
 .hw {
-  height: 190vh;
+  height: 150vh;
   position: relative;
 }
 
 .hs {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
-  padding: calc(var(--p, 0)*38px);
+  height: calc(100svh - var(--p, 0) * 45svh);
+  padding: calc(var(--p, 0) * 22px) calc(var(--p, 0) * 5vw);
 }
 
 .hc {
@@ -294,8 +293,22 @@ nav .b2 {
   pointer-events: none;
 }
 
-.up {
-  transform: translateY(calc(var(--p, 0)*-100vh));
+.hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hl>* {
+  pointer-events: auto;
 }
 
 .hi {
@@ -650,87 +663,24 @@ nav .b2 {
   align-items: center;
 }
 
-.hg ul {
+.sh-copy ul {
   margin: 28px 0;
 }
 
-.hg li,
+.sh-copy li,
 .pl li {
   padding: 5px 0 5px 30px;
   position: relative;
   color: var(--mut);
 }
 
-.hg li::before,
+.sh-copy li::before,
 .pl li::before {
   content: "✓";
   position: absolute;
   left: 0;
   color: var(--dp);
   font-weight: 600;
-}
-
-.hb svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.hb .ln {
-  stroke: var(--ln);
-  stroke-width: 2;
-  fill: none;
-}
-
-.hb .pk rect {
-  fill: var(--sf);
-  stroke: var(--ln);
-  stroke-width: 1.5;
-  transition: .3s;
-  cursor: pointer;
-}
-
-.hb .pk.on rect {
-  fill: var(--mint);
-  stroke: var(--tl);
-}
-
-.hb text {
-  font: 500 14px "Plus Jakarta Sans", sans-serif;
-  fill: var(--ink);
-  text-anchor: middle;
-  pointer-events: none;
-}
-
-.cp {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--mut);
-  min-height: 44px;
-}
-
-.cp em {
-  font-style: normal;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: var(--mint);
-  color: var(--dp);
-  font-weight: 600;
-}
-
-.cp button {
-  margin-left: auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--ln);
-  background: var(--sf);
-  color: var(--ink);
-  cursor: pointer;
 }
 
 .pl {
@@ -1161,4 +1111,21 @@ footer .bt .w {
     width: 115px;
     height: 98px;
   }
+}
+
+.cs {
+  grid-template-rows: auto 1fr;
+  padding: 92px 24px 28px;
+}
+
+.cth h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+}
+
+.cth p {
+  margin-top: 10px;
+}
+
+.rg {
+  width: min(clamp(300px, calc(100svh - 360px), 600px), 82vw);
 }

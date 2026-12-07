@@ -1,0 +1,328 @@
+/* Sección "Un dato, todo el sistema" · inspirada en el diagrama de nodos de Function Health */
+.sh-section {
+  background: var(--sand);
+}
+
+.sh-copy h2 em {
+  font-style: italic;
+  color: var(--dp);
+}
+
+.sh-copy p {
+  margin-top: 18px;
+}
+
+.sh-stage-wrap {
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sh-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 475;
+}
+
+.sh-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Marco técnico exterior (retícula + ticks centrales) */
+.sh-reticle path,
+.sh-reticle line {
+  fill: none;
+  stroke: var(--ln);
+  stroke-width: 1.25;
+  stroke-linecap: square;
+}
+
+/* Líneas ortogonales con codos redondeados */
+.sh-path {
+  fill: none;
+  stroke: var(--ln);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke 0.45s ease, stroke-width 0.45s ease, opacity 0.45s ease;
+}
+
+.sh-path.on {
+  stroke: var(--tl);
+  stroke-width: 1.75;
+}
+
+/* Pulsos que viajan sobre el recorrido */
+.sh-pulse {
+  pointer-events: none;
+}
+
+.sh-pulse-in {
+  fill: var(--btn);
+}
+
+.sh-pulse-out {
+  fill: var(--tl);
+}
+
+.sh-ripple {
+  fill: none;
+  stroke: var(--tl);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+/* Hub central */
+.sh-hub-disc {
+  fill: var(--sf);
+  stroke: var(--ln);
+  stroke-width: 1.25;
+}
+
+.sh-hub-inner-ring {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.25;
+}
+
+.sh-hub-tooth {
+  fill: var(--mint);
+  stroke: var(--dp);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+
+.sh-hub-links {
+  fill: none;
+  stroke: var(--dp);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.sh-hub-node {
+  fill: var(--tl);
+}
+
+/* Nodos circulares exteriores */
+.sh-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.sh-node-circle-wrap {
+  opacity: 0.68;
+  transform-box: view-box;
+  transform: scale(0.92);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sh-node:hover .sh-node-circle-wrap,
+.sh-node:focus-visible .sh-node-circle-wrap {
+  opacity: 0.92;
+  transform: scale(0.97);
+}
+
+.sh-node.on .sh-node-circle-wrap {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sh-node-halo {
+  fill: none;
+  stroke: var(--tl);
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.sh-node.on .sh-node-halo {
+  opacity: 0.32;
+}
+
+.sh-node-disc {
+  fill: var(--sf);
+  stroke: var(--ln);
+  stroke-width: 1.25;
+  transition: stroke 0.35s ease, fill 0.35s ease;
+}
+
+.sh-node:hover .sh-node-disc {
+  stroke: var(--tl);
+}
+
+.sh-node.on .sh-node-disc {
+  fill: url(#sh-node-active);
+  stroke: var(--tl);
+  stroke-width: 1.75;
+  filter: url(#sh-node-shadow);
+}
+
+.sh-node:focus-visible .sh-node-disc {
+  stroke: var(--btn);
+  stroke-width: 2.25;
+}
+
+.sh-node-label {
+  font: 500 13.5px "Plus Jakarta Sans", system-ui, sans-serif;
+  fill: var(--mut);
+  text-anchor: middle;
+  transition: fill 0.35s ease;
+  pointer-events: none;
+}
+
+.sh-node.on .sh-node-label {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+/* Mini ilustraciones dentro de cada nodo */
+.sh-g-box {
+  fill: var(--bg);
+  stroke: var(--mut);
+  stroke-width: 1.45;
+  transition: stroke 0.35s ease, fill 0.35s ease;
+}
+
+.sh-g-line {
+  stroke: var(--mut);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  transition: stroke 0.35s ease;
+}
+
+.sh-g-muted {
+  fill: var(--ln);
+}
+
+.sh-g-accent {
+  fill: var(--tl);
+}
+
+.sh-g-accent-stroke {
+  fill: none;
+  stroke: var(--mut);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  transition: stroke 0.35s ease;
+}
+
+.sh-g-dot {
+  fill: var(--dp);
+}
+
+.sh-g-badge {
+  fill: var(--mint);
+  stroke: var(--tl);
+  stroke-width: 1.4;
+}
+
+.sh-g-check {
+  fill: none;
+  stroke: var(--dp);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sh-node.on .sh-g-box,
+.sh-node.on .sh-g-line,
+.sh-node.on .sh-g-accent-stroke {
+  stroke: var(--dp);
+}
+
+.sh-node.on .sh-g-box {
+  fill: var(--sf);
+}
+
+/* Footer con línea divisoria, estado y botón pausa */
+.sh-footer {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ln);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.sh-state {
+  animation: shFade 0.35s ease;
+}
+
+@keyframes shFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sh-state-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+
+.sh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mint);
+  border: 1px solid rgba(83, 150, 134, 0.25);
+  color: var(--dp);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sh-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease,
+    box-shadow 0.2s ease;
+}
+
+.sh-toggle:hover {
+  background: var(--sf);
+  border-color: var(--tl);
+  box-shadow: 0 4px 12px rgba(20, 35, 31, 0.08);
+}
+
+.sh-toggle:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 900px) {
+  .sh-stage-wrap {
+    max-width: 480px;
+  }
+}
