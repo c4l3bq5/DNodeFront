@@ -73,6 +73,7 @@
     color: var(--dp);
     font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .wc-dk {
@@ -370,40 +371,87 @@
 @media (max-width: 900px) {
     .wc-st {
         grid-template-columns: 1fr;
-        grid-template-rows: 48% 52%;
+        grid-template-rows: 46% 54%;
     }
 
+    /* Ancla la tarjeta justo debajo del nav fijo en lugar de centrarla a ciegas */
     .wc-vis {
-        padding-top: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 94px 16px 12px;
     }
 
     .wc-sc {
-        top: calc(50% + 42px);
-        width: min(380px, 90%);
-        zoom: .74;
+        top: calc(50% + 44px);
+        width: min(370px, 92%);
+        zoom: .68;
     }
 
     .wc-tx {
         justify-content: flex-start;
-        padding: 18px 20px 0;
+        padding: 16px 20px 20px;
+        overflow: hidden;
     }
 
     .wc-tx h2 {
-        font-size: 28px;
+        font-size: clamp(24px, 6.8vw, 30px);
+        line-height: 1.08;
     }
 
     .wc-tabs {
-        margin-top: 14px;
-        gap: 18px;
+        margin-top: 12px;
+        gap: 16px;
         overflow-x: auto;
+        overflow-y: visible;
+        flex-shrink: 0;
+        scrollbar-width: none;
+    }
+
+    .wc-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wc-tabs button {
+        padding: 2px 0 10px;
+        font-size: 13.5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .wc-bar {
+        flex-shrink: 0;
     }
 
     .wc-body {
-        margin-top: 18px;
+        margin-top: 14px;
+        min-height: 0;
+    }
+
+    .wc-body h3 {
+        font-size: clamp(20px, 5.6vw, 24px);
+        margin-bottom: 8px;
+    }
+
+    .wc-body p {
+        font-size: 14px;
+        line-height: 1.45;
     }
 
     .wc-body ul {
         display: none;
+    }
+
+    .wc-more {
+        margin-top: 14px;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .wc-more span {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
     }
 }
 
