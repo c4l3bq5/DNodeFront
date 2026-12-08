@@ -922,7 +922,7 @@ nav .b2 {
 
 form {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 input,
@@ -934,11 +934,56 @@ textarea {
   background: var(--sf);
   color: var(--ink);
   font: inherit;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.28s ease;
 }
 
 textarea {
   min-height: 120px;
   resize: vertical;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Reemplaza el outline brusco por un spotlight con elevación 3D sutil */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--tl);
+  transform: translateY(-2px) scale(1.018);
+  box-shadow:
+    0 14px 32px rgba(20, 35, 31, .16),
+    0 0 0 3px rgba(83, 150, 134, .22);
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover suave cuando todavía no estás escribiendo */
+.cg form:not(:focus-within) input:hover,
+.cg form:not(:focus-within) textarea:hover {
+  border-color: var(--tl);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(20, 35, 31, .08);
+}
+
+/* Cuando escribes en un campo, los demás pierden protagonismo */
+.cg form:focus-within input:not(:focus),
+.cg form:focus-within textarea:not(:focus) {
+  opacity: 0.55;
+  transform: scale(0.99);
+}
+
+/* Si pasas el cursor por otro campo mientras escribes, recupera claridad para hacer clic */
+.cg form:focus-within input:not(:focus):hover,
+.cg form:focus-within textarea:not(:focus):hover {
+  opacity: 0.88;
 }
 
 .cg {
@@ -950,43 +995,97 @@ textarea {
 
 .cg form .btn {
   justify-self: start;
-}
-
-details {
-  background: var(--sand);
-  border: 1px solid var(--ln);
-  border-radius: 18px;
-  margin-top: 12px;
-}
-
-summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 20px 24px;
-  font-weight: 600;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-summary::after {
-  content: "+";
-  color: var(--dp);
-  font-size: 22px;
-  line-height: 1;
-}
-
-details[open] summary::after {
-  content: "–";
-}
-
-details p {
-  padding: 0 24px 22px;
+  margin-top: 4px;
 }
 
 .fq {
-  max-width: 780px;
-  margin: 44px auto 0;
+  max-width: 800px;
+  margin: 48px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fq-item {
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.28s ease;
+}
+
+.fq-item:hover {
+  border-color: var(--tl);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(20, 35, 31, .07);
+}
+
+/* Spotlight en la pregunta abierta */
+.fq-item.open {
+  border: 1.5px solid var(--tl);
+  background: linear-gradient(180deg, var(--mint) 0%, var(--sf) 55%);
+  box-shadow: 0 16px 36px rgba(20, 35, 31, .1);
+  transform: translateY(-2px);
+}
+
+/* Las preguntas cerradas retroceden suavemente cuando hay una abierta */
+.fq.has-open .fq-item:not(.open) {
+  opacity: 0.68;
+}
+
+.fq.has-open .fq-item:not(.open):hover {
+  opacity: 1;
+}
+
+.fq-q {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 20px 24px;
+  font: 600 16px/1.4 "Plus Jakarta Sans", sans-serif;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.fq-q svg {
+  flex-shrink: 0;
+  color: var(--dp);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fq-item.open .fq-q svg {
+  transform: rotate(180deg);
+}
+
+/* Animación fluida de despliegue sin saltos */
+.fq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fq-item.open .fq-a {
+  grid-template-rows: 1fr;
+}
+
+.fq-a > div {
+  overflow: hidden;
+}
+
+.fq-a p {
+  padding: 0 24px 22px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 footer .t {
@@ -1171,11 +1270,12 @@ footer .bt .w {
 
   .hi {
     margin: auto 0;
-    padding: 0 8px;
+    padding: 0 4px;
   }
 
   .hi h1 {
-    font-size: clamp(28px, 8vw, 60px);
+    font-size: clamp(26px, 7.5vw, 44px);
+    line-height: 1.1;
   }
 
   .hi p {
@@ -1195,8 +1295,16 @@ footer .bt .w {
     margin: 10px auto 0;
   }
 
+  .hl {
+    padding: 96px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .hs {
-    padding: calc(var(--p, 0)*16px);
+    height: 100svh;
+    padding: 0;
   }
 
   .st {
@@ -1359,4 +1467,38 @@ footer .bt .w {
 .rg {
   position: relative;
   z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .cs {
+    padding: 104px 16px 24px;
+  }
+
+  .cth h2 {
+    font-size: clamp(24px, 6.5vw, 34px);
+  }
+
+  .rg {
+    width: min(54vw, 240px);
+    --lo: 10px;
+  }
+
+  .rg .lb {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+
+  .ct {
+    padding: 0 12%;
+  }
+
+  .ct h3 {
+    font-size: clamp(18px, 4.8vw, 24px);
+    margin-bottom: 8px;
+  }
+
+  .ct li {
+    font-size: 13px;
+    line-height: 1.35;
+  }
 }

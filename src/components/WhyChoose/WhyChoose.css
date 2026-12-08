@@ -370,17 +370,22 @@
 @media (max-width: 900px) {
     .wc-st {
         grid-template-columns: 1fr;
-        grid-template-rows: 44% 56%;
+        grid-template-rows: 48% 52%;
+    }
+
+    .wc-vis {
+        padding-top: 84px;
     }
 
     .wc-sc {
-        width: min(400px, 92%);
-        zoom: .78;
+        top: calc(50% + 42px);
+        width: min(380px, 90%);
+        zoom: .74;
     }
 
     .wc-tx {
         justify-content: flex-start;
-        padding: 22px 24px 0;
+        padding: 18px 20px 0;
     }
 
     .wc-tx h2 {

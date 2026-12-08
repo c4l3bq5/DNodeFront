@@ -4,7 +4,7 @@ import NetworkBackground from '../NetworkBackground/NetworkBackground'
 import WhyChoose from '../WhyChoose/WhyChoose'
 import Testimonials from '../Testimonials/Testimonials'
 import SystemHub from '../SystemHub/SystemHub'
-import { Sun, Moon, Menu, X, Stethoscope, Building2, Star, Check, MessageCircle } from 'lucide-react'
+import { Sun, Moon, Menu, X, Stethoscope, Building2, Star, Check, MessageCircle,ChevronDown } from 'lucide-react'
 import './LandingPage.css'
 
 const CONTACT = 'contacto@dentalnode.app' // ← cambiar por el correo real
@@ -101,14 +101,38 @@ const PLANS = [
   },
 ]
 const FAQS = [
-  ['¿Tengo que instalar algo?', 'No. DentalNode es 100% online: entras desde el navegador, sin descargas ni instalaciones.'],
-  ['¿Puedo organizar varios consultorios y horarios?', 'Sí. Configuras tus consultorios, los días y horarios de atención y asignas cada médico sin cruces.'],
-  ['¿Cómo funcionan los presupuestos, contratos y pagos?', 'Creas el presupuesto desde los tratamientos, lo vinculas al contrato del paciente y registras pagos con tus métodos e impuestos configurados.'],
-  ['¿Cómo controlo el inventario?', 'Organizas tus insumos por categorías, registras salidas y recibes alertas y reportes para reponer a tiempo.'],
-  ['¿Puedo limitar accesos por personal?', 'Sí. En Usuarios y Roles defines qué puede ver y gestionar cada médico o integrante de tu clínica.'],
-  ['¿Los datos de mis pacientes están protegidos y respaldados?', 'Totalmente. Empleamos encriptación segura SSL/TLS, autenticación segura y copias de seguridad automáticas diarias. Solo tu clínica tiene acceso exclusivo a tu información.'],
-  ['¿Funciona desde mi celular, tablet o laptop?', 'Sí. DentalNode es una plataforma 100% online que funciona en cualquier dispositivo a través del navegador web, sin descargas ni instalaciones.'],
-  ['¿Puedo probarlo antes de pagar?', 'Sí, tienes 14 días de prueba gratis.'],
+  [
+    '¿Cómo funcionan los 14 días de prueba gratis?',
+    'Creas tu cuenta en minutos y accedes al sistema completo sin compromiso. Al terminar los 14 días eliges el plan que mejor se adapte a tu clínica.',
+  ],
+  [
+    '¿Qué diferencia hay entre el plan Consultorio y Clínica Especializada?',
+    'Consultorio está pensado para odontólogos independientes (hasta 2 usuarios y 1 sillón). Clínica Especializada incluye usuarios ilimitados, multi-sillón, roles avanzados, reportes por doctor, alertas de stock mínimo y kárdex clínico de egresos.',
+  ],
+  [
+    '¿Cómo funciona la sincronización con Google Calendar y los recordatorios?',
+    'Cada cita agendada en DentalNode se sincroniza automáticamente con Google Calendar y envía recordatorios por correo Gmail a tus pacientes para reducir inasistencias.',
+  ],
+  [
+    '¿Cómo me ayuda el módulo de Inventario y Kárdex?',
+    'Organizas tus materiales por categorías, registras los egresos por cada odontólogo y recibes alertas automáticas cuando un insumo llega a su stock mínimo.',
+  ],
+  [
+    '¿Puedo generar presupuestos, contratos y controlar saldos?',
+    'Sí. Armas el presupuesto desde tu catálogo de tratamientos, lo vinculas al contrato imprimible del paciente y registras cobros parciales o totales con tus impuestos configurados.',
+  ],
+  [
+    '¿Puedo limitar lo que ve mi recepcionista y cada doctor?',
+    'Sí. Con Usuarios y Roles defines permisos específicos (Director, Doctor, Recepción) para proteger la información financiera y clínica de tu consultorio.',
+  ],
+  [
+    '¿Necesito instalar algo o funciona desde cualquier dispositivo?',
+    'No instalas nada. DentalNode es 100% online y funciona desde el navegador de tu laptop, tablet o celular con sincronización en tiempo real.',
+  ],
+  [
+    '¿Qué tan seguros están mis datos y qué soporte ofrecen?',
+    'Toda la información viaja cifrada (SSL/TLS) con respaldos automáticos diarios exclusivos para tu clínica. Además cuentas con soporte técnico directo vía WhatsApp y correo.',
+  ],
 ]
 
 const N = CYCLE.length
@@ -330,12 +354,44 @@ function Contact() {
   )
 }
 
-const Faq = () => (
-  <section className="s" id="faq"><div className="w">
-    <div className="c"><h2>Preguntas frecuentes</h2></div>
-    <div className="fq">{FAQS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-  </div></section>
-)
+function Faq() {
+  const [openIdx, setOpenIdx] = useState(0)
+
+  return (
+    <section className="s" id="faq">
+      <div className="w">
+        <div className="c">
+          <h2>Preguntas frecuentes</h2>
+          <p>Resolvemos las dudas más comunes antes de empezar tu prueba gratuita.</p>
+        </div>
+
+        <div className={'fq' + (openIdx !== null ? ' has-open' : '')}>
+          {FAQS.map(([q, a], idx) => {
+            const isOpen = openIdx === idx
+            return (
+              <div key={q} className={'fq-item' + (isOpen ? ' open' : '')}>
+                <button
+                  type="button"
+                  className="fq-q"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                >
+                  <span>{q}</span>
+                  <ChevronDown size={19} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <div className="fq-a">
+                  <div>
+                    <p>{a}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 const Footer = () => (
   <footer>
